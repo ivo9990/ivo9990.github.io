@@ -1,0 +1,61 @@
+
+:root,
+[data-theme="wxs"] {
+    --bg-color: #0a1027;
+    --tui-text: #ffffff;
+    --tui-muted: #dad9d9;
+    --tui-green: #34dd9a;   /* accent: logo, tags, active filters */
+    --tui-blue: #bb88ed;    /* titles, links */
+    --tui-alert: #ff66bc;   /* errors, danger box */
+    --tui-yellow: #ffbb00;  /* warning box */
+    --code-bg: #020814;
+    color-scheme: dark;
+}
+
+[data-theme="ln"] {
+    --bg-color: #080b1f;
+    --tui-text: #ffffff;
+    --tui-muted: #aaaaaa;
+    --tui-blue: #bbde22;
+    --tui-green: #33aaee;
+    --tui-alert: #ee6666;
+    --tui-yellow: #ffdd45;
+    --code-bg: #0e1322;
+    color-scheme: dark;
+}
+
+[data-theme="vbs"] {
+    --bg-color: #1a1b26;
+    --tui-text: #ffffff;;
+    --tui-muted: #00bbdc;
+    --tui-green: #ee1166;
+    --tui-blue: #0077dd;
+    --tui-alert: #ff7721;
+    --tui-yellow: #ff679a;
+    --code-bg: #16161e;
+    color-scheme: dark;
+}
+
+[data-theme="niigo"] {
+    --bg-color: #0c0c0f;
+    --tui-text: #c0caf5;
+    --tui-muted: #8888CC;
+    --tui-green: #884499;
+    --tui-blue: #BB6688;
+    --tui-alert: #DDAACC;
+    --tui-yellow: #CCAA88;
+    --code-bg: #0c0c0f;
+    color-scheme: dark;
+}
+
+[data-theme="mmj"] {
+    --bg-color: #1e3e44;
+    --tui-text: #ffffff;
+    --tui-muted: #9aeede;
+    --tui-green: #6ccb20;  
+    --tui-blue: #99cdff;  
+    --tui-alert: #ffa9cc; 
+    --tui-yellow: #ffcdac;
+    --code-bg: #142527;
+    color-scheme: dark;
+}

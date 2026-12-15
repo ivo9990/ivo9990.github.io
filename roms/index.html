@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ivo's roms</title>
+    <meta name="description" content="Custom ROM builds by ivo9990">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/theme.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="./">ivo's roms</a>
+    </header>
+
+    <nav class="filters" aria-label="Filters">
+        <div class="filter-row" id="device-row"><span class="filter-label">DEVICE:</span></div>
+        <div class="filter-row" id="rom-row"><span class="filter-label">ROM:</span></div>
+    </nav>
+
+    <main class="post-list" id="post-list">
+        <div class="status" id="status">loading posts...</div>
+    </main>
+
+    <script src="assets/site.js"></script>
+    <script>
+    (async () => {
+        const list = document.getElementById('post-list');
+        const status = document.getElementById('status');
+        const deviceRow = document.getElementById('device-row');
+        const romRow = document.getElementById('rom-row');
+
+        const selected = { device: new Set(), tag: new Set() };
+        let posts = [];
+        let names = { ...SITE.deviceFallback };
+
+        try {
+            const files = await (await fetch('posts/index.json', { cache: 'no-cache' })).json();
+            const parser = new DOMParser();
+            posts = (await Promise.all(files.map(async file => {
+                try {
+                    const res = await fetch(`posts/${file}`, { cache: 'no-cache' });
+                    if (!res.ok) return null;
+                    return readPostMeta(parser.parseFromString(await res.text(), 'text/html'), file);
+                } catch (e) { return null; }
+            }))).filter(Boolean);
+            posts.sort((a, b) => (b.date || 0) - (a.date || 0));
+        } catch (e) {
+            status.classList.add('error');
+            status.textContent = location.protocol === 'file:'
+                ? 'open this through a local server (python -m http.server), not as a file.'
+                : 'could not load posts/index.json';
+            return;
+        }
+
+        const devices = [...new Set(posts.map(p => p.device))];
+        const romTags = [...new Set(posts.flatMap(p => p.tags))];
+
+        function urlTags() {
+            const q = decodeURIComponent(location.search.slice(1));
+            const m = /(?:^|&)tags[:=]([^&]*)/i.exec(q);
+            const fromQuery = m ? m[1].split(/[_,+\s]+/) : [];
+            const h = new URLSearchParams(location.hash.slice(1));
+            const fromHash = ['tag', 'device', 'rom'].flatMap(k => (h.get(k) || '').split(','));
+            return [...fromQuery, ...fromHash].map(t => t.trim().toLowerCase()).filter(Boolean);
+        }
+        function readHash() {
+            selected.device = new Set();
+            selected.tag = new Set();
+            for (const t of urlTags()) (devices.includes(t) ? selected.device : selected.tag).add(t);
+        }
+        function writeHash() {
+            const tags = [...selected.device, ...selected.tag];
+            history.replaceState(null, '', tags.length ? `?tags:${tags.join('_')}` : location.pathname);
+        }
+        function toggle(kind, value) {
+            selected[kind].has(value) ? selected[kind].delete(value) : selected[kind].add(value);
+            writeHash();
+            render();
+        }
+        const toggleTag = t => toggle(devices.includes(t) ? 'device' : 'tag', t);
+
+        function render() {
+            deviceRow.replaceChildren(deviceRow.firstElementChild, ...devices.map(d =>
+                el('button', { class: 'chip' + (selected.device.has(d) ? ' active' : ''),
+                               onclick: () => toggle('device', d) },
+                   `${names[d] || d} - ${d}`)));
+            romRow.replaceChildren(romRow.firstElementChild, ...romTags.map(t =>
+                el('button', { class: 'chip' + (selected.tag.has(t) ? ' active' : ''),
+                               onclick: () => toggle('tag', t) }, t)));
+
+            const visible = posts.filter(p =>
+                (!selected.device.size || selected.device.has(p.device)) &&
+                (!selected.tag.size || p.tags.some(t => selected.tag.has(t))));
+
+            const cards = visible.map(p => el('article', { class: 'post-card' },
+                el('h2', { class: 'post-title' },
+                    el('a', { href: `posts/${p.file}` },
+                       `${p.title} for ${deviceLabel(p, names)} (${p.device})`)),
+                el('p', { class: 'meta-line' }, el('span', { class: 'k' }, 'TAGS: '),
+                    ...[...p.tags, p.device].map(t => el('button', {
+                        class: 'tag' + (selected.tag.has(t) || selected.device.has(t) ? ' active' : ''),
+                        onclick: () => toggleTag(t) }, t))),
+                el('p', { class: 'meta-line' }, formatPostDate(p.date))));
+
+            list.replaceChildren(...(cards.length ? cards
+                : [el('div', { class: 'empty' }, posts.length ? 'no roms match these filters.' : 'no posts yet.')]));
+        }
+
+        readHash();
+        render();
+        document.body.append(footer());
+        window.addEventListener('hashchange', () => { readHash(); render(); });
+        window.addEventListener('popstate', () => { readHash(); render(); });
+        if (location.hash) writeHash();
+
+        names = await loadDeviceNames(devices);
+        render();
+    })();
+    </script>
+</body>
+</html>

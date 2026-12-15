@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvolutionX 12.5 (Android 17)</title>
+
+    <meta name="rom-title" content="EvolutionX 12.5 (Android 17)">
+    <meta name="rom-device" content="muyu">
+    <meta name="rom-tags" content="evox a17">
+    <meta name="rom-date" content="2026-12-15 01:14:42">
+
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/theme.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">ivo's roms</a>
+    </header>
+
+    <header class="post-header" id="post-header"></header>
+
+    <main class="post-body">
+        <div class="banner">
+            <img src="../assets/evox.jpg" alt="EvolutionX banner" width="1080" height="372">
+        </div>
+
+        <section class="alert danger">
+            <span class="alert-title">DISCLAIMER</span>
+            <p>Your warranty is now void. I am not responsible for bricked devices, dead SD cards, thermonuclear war, or you getting fired because the alarm app failed. Please do some research if you have any concerns about features included in this ROM before flashing it! YOU are choosing to make these modifications, and if you point the finger at me for messing up your device, I will laugh at you. </p>
+        </section>
+
+        <section class="alert note">
+            <span class="alert-title">ROM information</span>
+            <dl class="kv">
+                <dt>DEVICE</dt>     <dd><span data-auto="device-name"></span> (<span data-auto="device"></span>)</dd>
+                <dt>BUILD DATE</dt> <dd><span data-auto="build-date"></span></dd>
+                <dt>FIRMWARE</dt>   <dd><code>OS3.0.304.0.WOYEUXM (ARB: 1)</code> Included</dd>
+                <dt>TYPE</dt>       <dd>unofficial + GApps included</dd>
+            </dl>
+        </section>
+
+        <section class="alert tip">
+            <span class="alert-title">changelog</span>
+            <ul>
+                <li>initial android 17 build</li>
+                <li>dolby Atmos included</li>
+                <li>signed with release keys</li>
+            </ul>
+        </section>
+
+        <section class="alert warning">
+            <span class="alert-title">known issues</span>
+            <ul>
+                <li>cast screen to display isnt tested</li>
+                <li>xiaomi focus pen and keyboard cover arent tested</li>
+                <li>if you find more, report them with proper logs (discord or XDA thread)</li>
+            </ul>
+        </section>
+
+        <h3>prerequisites</h3>
+        <ol>
+            <li>unlocked bootloader</li>
+            <li>device is on ARB 1</li>
+            <pre><code>fastboot getvar anti</code></pre>
+        </ol>
+
+        <h3>flashing instructions</h3>
+        <ol>
+            <li>reboot to bootloader</li>
+            <pre><code>adb reboot bootloader</code></pre>
+            <li>flash the boot images:
+<pre><code>fastboot flash boot boot.img
+fastboot flash dtbo dtbo.img
+fastboot flash vendor_boot vendor_boot.img
+fastboot flash recovery recovery.img</code></pre>
+            </li>
+            <li>reboot to recovery</li>
+            <pre><code>fastboot reboot recovery</code></pre>
+            <li>format data (required when coming from another ROM)</li>
+            <li>sideload the ROM:
+<pre><code>adb sideload EvolutionX-17.0-20261215-muyu-12.5-Unofficial.zip</code></pre>
+            </li>
+            <li>Reboot system</li>
+        </ol>
+        <p class="warn">do NOT relock the bootloader on a custom ROM.</p>
+
+        <h3>screenshots</h3>
+        <div class="shots">
+            <figure><img src="../assets/muyu-evox-12-5/lock.webp" alt="lock screen"><figcaption>lock screen</figcaption></figure>
+            <figure><img src="../assets/muyu-evox-12-5/home.webp" alt="home screen"><figcaption>home screen</figcaption></figure>
+            <figure><img src="../assets/muyu-evox-12-5/about.webp" alt="about device"><figcaption>about screen</figcaption></figure>
+            <figure><img src="../assets/muyu-evox-12-5/qs.webp" alt="quick settings"><figcaption>quick settings</figcaption></figure>
+            <figure><img src="../assets/muyu-evox-12-5/demo.webp" alt="desktop mode demo"><figcaption>desktop mode demo</figcaption></figure>
+            
+        </div>
+
+        <h3>Download Links</h3>
+        <div class="downloads">
+            <p><a href="https://pixeldrain.com/u/1qgLK6xs">EvolutionX-17.0-20261215-muyu-12.5-Unofficial.zip</a></p>
+            <p><a href="https://pixeldrain.com/u/5doKXeoe">boot.img</a></p>
+            <p><a href="https://pixeldrain.com/u/2KuovSBq">vendor_boot.img</a></p>
+            <p><a href="https://pixeldrain.com/u/HzgQw7NG">dtbo.img</a></p>
+            <p><a href="https://pixeldrain.com/u/VAn2komK">recovery.img</a></p>
+            <p><a href="https://pixeldrain.com/u/hXeDTLso">init_boot.img (if you want kernelSU)</a></p>
+            <p><a href="https://pixeldrain.com/u/4spH4jus">SHA256 checksum</a></p>
+        </div>
+
+        <h3>credits</h3>
+        <ul>
+            <li><a href="https://github.com/dodyirawan85">dodyirawan85</a> and the <a href="https://github.com/Xiaomi-Pad-7-Pro-Resources">Xiaomi-Pad-7-Pro-Resources</a> team for the muyu / sm8635 device trees</li>
+            <li><a href="https://github.com/Evolution-X">the Evolution X team</a></li>
+            <li><a href="https://github.com/LineageOS">LineageOS</a>, which Evolution X is based on</li>
+            <li><a href="https://github.com/roms-experimental">roms-experimental</a> for the Dolby Atmos app</li>
+        </ul>
+
+        <h3>sources</h3>
+        <ul>
+            <li><a href="https://github.com/ivo9990/android_device_xiaomi_muyu/tree/lineage-24.0">device tree (muyu)</a></li>
+            <li><a href="https://github.com/ivo9990/android_device_xiaomi_sm8635-common/tree/lineage-24.0">device tree (sm8635-common)</a></li>
+            <li><a href="https://github.com/ivo9990/android_vendor_xiaomi_muyu/tree/lineage-24.0">vendor (muyu)</a> and <a href="https://github.com/ivo9990/android_vendor_xiaomi_sm8635-common/tree/lineage-24.0">vendor (sm8635-common)</a></li>
+            <li><a href="https://github.com/ivo9990/android_device_xiaomi_muyu-kernel/tree/lineage-24.0">prebuilt kernel</a> and <a href="https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/muyu-v-oss">kernel source (Xiaomi)</a></li>
+            <li>my Evolution X changes: <a href="https://github.com/ivo9990/frameworks_base/tree/muyu-12.5">frameworks_base</a>, <a href="https://github.com/ivo9990/packages_apps_Evolver/tree/muyu-12.5">Evolver</a>, <a href="https://github.com/ivo9990/android_hardware_qcom_thermal/tree/muyu-12.5">thermal HAL</a></li>
+            <li><a href="https://github.com/Evolution-X">Evolution X source</a></li>
+        </ul>
+    </main>
+
+    <script src="../assets/site.js"></script>
+    <script>renderPostPage();</script>
+</body>
+</html>
